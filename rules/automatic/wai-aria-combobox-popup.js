@@ -39,6 +39,18 @@ const meta = {
   type: "automatic",
   defaultConfidence: "high",
   reasonCodes: ["COMBOBOX_POPUP_ROLE"],
+  severities: [
+    {
+      severity: "serious",
+      key: "popupMismatch",
+      when: "No element a combobox's aria-controls names has role listbox, tree, grid or dialog.",
+      why: "Assistive technology gets a popup of the wrong kind, so a screen reader user may not learn the combobox's choices without considerable effort.",
+      i18n: {
+        whenKey: "waiAriaComboboxPopup_severity_popupMismatch_when",
+        whyKey: "waiAriaComboboxPopup_severity_popupMismatch_why",
+      },
+    },
+  ],
 };
 
 function runInPage(ctx) {

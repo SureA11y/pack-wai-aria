@@ -43,6 +43,18 @@ const meta = {
   type: "automatic",
   defaultConfidence: "high",
   reasonCodes: ["KEYSHORTCUTS_MODIFIER_NAME", "KEYSHORTCUTS_MODIFIER_ORDER"],
+  severities: [
+    {
+      severity: "minor",
+      key: "shortcutMiswritten",
+      when: "A shortcut in aria-keyshortcuts names a modifier key otherwise than UI Events does, or puts it after another key.",
+      why: "A screen reader user still hears the shortcut as written and can usually work out the keys meant; nothing else about the element changes.",
+      i18n: {
+        whenKey: "waiAriaKeyshortcuts_severity_shortcutMiswritten_when",
+        whyKey: "waiAriaKeyshortcuts_severity_shortcutMiswritten_why",
+      },
+    },
+  ],
 };
 
 function runInPage(ctx) {

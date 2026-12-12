@@ -33,6 +33,18 @@ const meta = {
   type: "automatic",
   defaultConfidence: "high",
   reasonCodes: ["CAPTION_CONTEXT_MISSING"],
+  severities: [
+    {
+      severity: "minor",
+      key: "contextMissing",
+      when: "An element of role caption whose parent in the accessibility tree is not a figure, table, grid or treegrid.",
+      why: "Screen reader users still hear the caption's text, but it may not be given as the caption of the figure or table it describes.",
+      i18n: {
+        whenKey: "waiAriaCaptionContext_severity_contextMissing_when",
+        whyKey: "waiAriaCaptionContext_severity_contextMissing_why",
+      },
+    },
+  ],
   review: {
     CAPTION_CONTEXT_MISSING: {
       steps: [

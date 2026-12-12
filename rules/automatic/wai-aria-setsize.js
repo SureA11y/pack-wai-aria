@@ -40,6 +40,18 @@ const meta = {
   type: "automatic",
   defaultConfidence: "high",
   reasonCodes: ["SETSIZE_BELOW_ITEMS", "SETSIZE_INCONSISTENT"],
+  severities: [
+    {
+      severity: "moderate",
+      key: "countWrong",
+      when: "An item's aria-setsize is below the number of items its set has on the page, or differs from that of other items of its set.",
+      why: "A screen reader user may be told the wrong number of items, though the content itself can still be read.",
+      i18n: {
+        whenKey: "waiAriaSetsize_severity_countWrong_when",
+        whyKey: "waiAriaSetsize_severity_countWrong_why",
+      },
+    },
+  ],
 };
 
 function runInPage(ctx) {

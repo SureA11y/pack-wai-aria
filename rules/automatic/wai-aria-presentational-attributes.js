@@ -30,10 +30,22 @@ const meta = {
   },
   tags: ["wai-aria", "aria", "atomic", "automatic"],
   wcagSc: [],
-  defaultSeverity: "minor",
+  defaultSeverity: "moderate",
   type: "automatic",
   defaultConfidence: "high",
   reasonCodes: ["PRESENTATIONAL_ATTRIBUTE_UNSUPPORTED"],
+  severities: [
+    {
+      severity: "moderate",
+      key: "notSupported",
+      when: "An element with role none or presentation has an aria-* attribute that is not global.",
+      why: "Assistive technology may ignore the attribute, so a screen reader user can miss the state or property it gives, though the element's content is still read.",
+      i18n: {
+        whenKey: "waiAriaPresentationalAttributes_severity_notSupported_when",
+        whyKey: "waiAriaPresentationalAttributes_severity_notSupported_why",
+      },
+    },
+  ],
   review: {
     PRESENTATIONAL_ATTRIBUTE_UNSUPPORTED: {
       steps: [

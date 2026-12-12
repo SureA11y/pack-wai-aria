@@ -30,6 +30,18 @@ const meta = {
   type: "automatic",
   defaultConfidence: "high",
   reasonCodes: ["SCROLLBAR_CONTROLS_MISSING"],
+  severities: [
+    {
+      severity: "moderate",
+      key: "controlsMissing",
+      when: "A scrollbar has no aria-controls naming the content it scrolls.",
+      why: "A screen reader user is not told which content the scrollbar scrolls, and has to work it out from what is around it.",
+      i18n: {
+        whenKey: "waiAriaScrollbarControls_severity_controlsMissing_when",
+        whyKey: "waiAriaScrollbarControls_severity_controlsMissing_why",
+      },
+    },
+  ],
 };
 
 function runInPage(ctx) {
