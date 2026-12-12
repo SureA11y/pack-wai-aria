@@ -4,6 +4,14 @@ All notable changes to this package are documented here. This project adheres to
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-12
+
+Needs `@surea11y/core` 1.20 or a later 1.x (`^1.20.0`), for its severity levels and `ARIA_PROHIBITED_CHILD_RADIOGROUP`. Tested with 1.20.0.
+
+### Added
+
+- **Every rule of the pack grades its findings**, on core 1.20's severity scale: each failing or undecided finding carries its own severity and the reason for it (`severityBasis`), and a result takes the highest among its findings.
+
 ### Changed
 
 - With core 1.20, a radiogroup that owns an element other than a radio fails `owned-elements`: core 1.20 asks about such a child (`ARIA_PROHIBITED_CHILD_RADIOGROUP`), as WAI-ARIA 1.3 allows a radiogroup other content, but WAI-ARIA 1.2, which this pack checks, names radio as its only owned role. With an earlier core the same child fails through `ARIA_PROHIBITED_CHILD`, as before.
