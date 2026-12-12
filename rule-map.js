@@ -160,6 +160,8 @@ const ROWS = {
     requirements: ['owned-elements'],
     reasonCodes: {
       ARIA_PROHIBITED_CHILD: { outcome: 'fail' },
+      // WAI-ARIA 1.2 names radio as a radiogroup's only owned role, so the pack fails what core asks about.
+      ARIA_PROHIBITED_CHILD_RADIOGROUP: { outcome: 'fail' },
       ARIA_PROHIBITED_CHILD_ROLELESS: { outcome: 'fail' }
     }
   },
