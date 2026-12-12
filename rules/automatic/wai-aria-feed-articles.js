@@ -45,7 +45,7 @@ const meta = {
       key: "requiredChildMissing",
       reasonCodes: ["FEED_ARTICLE_MISSING"],
       when: "A feed owns no article.",
-      why: "A screen reader user may get no count or structure for the feed, though its content stays reachable.",
+      why: "A screen reader user may get no count or structure for the feed.",
       i18n: {
         whenKey: "waiAriaFeedArticles_severity_requiredChildMissing_when",
         whyKey: "waiAriaFeedArticles_severity_requiredChildMissing_why",
