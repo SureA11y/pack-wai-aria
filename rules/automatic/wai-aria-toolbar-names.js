@@ -34,6 +34,18 @@ const meta = {
   type: "automatic",
   defaultConfidence: "high",
   reasonCodes: ["TOOLBAR_NAME_MISSING"],
+  severities: [
+    {
+      severity: "moderate",
+      key: "containerUnnamed",
+      when: "A toolbar has no accessible name, on a page with more than one toolbar.",
+      why: "Screen reader users hear that it is a toolbar but not which of the page's toolbars it is; its controls keep their own names, which usually tell them.",
+      i18n: {
+        whenKey: "waiAriaToolbarNames_severity_containerUnnamed_when",
+        whyKey: "waiAriaToolbarNames_severity_containerUnnamed_why",
+      },
+    },
+  ],
 };
 
 function runInPage(ctx) {

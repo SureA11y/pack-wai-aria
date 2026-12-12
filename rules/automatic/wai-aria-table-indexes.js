@@ -60,6 +60,18 @@ const meta = {
   type: "automatic",
   defaultConfidence: "high",
   reasonCodes: CODES,
+  severities: [
+    {
+      severity: "moderate",
+      key: "positionWrong",
+      when: "A cell's aria-colindex or a row's aria-rowindex does not grow along the table or is above its count, or the table's aria-colcount or aria-rowcount is below the columns or rows it shows.",
+      why: "A screen reader user may be told the wrong row or column number, or the wrong size of the table, though the content itself can still be read.",
+      i18n: {
+        whenKey: "waiAriaTableIndexes_severity_positionWrong_when",
+        whyKey: "waiAriaTableIndexes_severity_positionWrong_why",
+      },
+    },
+  ],
 };
 
 function runInPage(ctx) {

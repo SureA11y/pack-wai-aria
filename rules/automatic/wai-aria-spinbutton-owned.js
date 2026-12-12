@@ -37,6 +37,18 @@ const meta = {
   type: "automatic",
   defaultConfidence: "high",
   reasonCodes: ["SPINBUTTON_OWNS_OTHER", "SPINBUTTON_OWNS_TOO_MANY"],
+  severities: [
+    {
+      severity: "moderate",
+      key: "childNotAllowed",
+      when: "A spin button owns an element that is not a text box or a button, or more than one text box or two buttons.",
+      why: "A screen reader user may lose the spin button's structure, though each element it owns stays reachable.",
+      i18n: {
+        whenKey: "waiAriaSpinbuttonOwned_severity_childNotAllowed_when",
+        whyKey: "waiAriaSpinbuttonOwned_severity_childNotAllowed_why",
+      },
+    },
+  ],
 };
 
 function runInPage(ctx) {

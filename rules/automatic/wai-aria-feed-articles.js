@@ -39,6 +39,30 @@ const meta = {
   type: "automatic",
   defaultConfidence: "high",
   reasonCodes: ["FEED_ARTICLE_MISSING", "FEED_CHILD_NOT_ARTICLE"],
+  severities: [
+    {
+      severity: "moderate",
+      key: "requiredChildMissing",
+      reasonCodes: ["FEED_ARTICLE_MISSING"],
+      when: "A feed owns no article.",
+      why: "A screen reader user may get no count or structure for the feed, though its content stays reachable.",
+      i18n: {
+        whenKey: "waiAriaFeedArticles_severity_requiredChildMissing_when",
+        whyKey: "waiAriaFeedArticles_severity_requiredChildMissing_why",
+      },
+    },
+    {
+      severity: "moderate",
+      key: "childNotAllowed",
+      reasonCodes: ["FEED_CHILD_NOT_ARTICLE"],
+      when: "A feed owns an element that is not an article.",
+      why: "A screen reader user may get a wrong count or lose the feed's structure, though each item's content stays reachable.",
+      i18n: {
+        whenKey: "waiAriaFeedArticles_severity_childNotAllowed_when",
+        whyKey: "waiAriaFeedArticles_severity_childNotAllowed_why",
+      },
+    },
+  ],
 };
 
 function runInPage(ctx) {

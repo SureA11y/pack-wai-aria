@@ -12,8 +12,14 @@ const en = require("../../i18n/en.json");
 
 const page = (body) =>
   `<!doctype html><html lang="en"><head><title>t</title></head><body><main><span id="ref">Content</span>${body}</main></body></html>`;
-// The pack without its dictionary: occurrences keep the rule's own text.
-const bare = { ...pack, dictionaries: {} };
+// The pack with only the severity texts its rules must name: occurrences
+// keep the rule's own text.
+const bare = {
+  ...pack,
+  dictionaries: {
+    en: Object.fromEntries(Object.entries(en).filter(([k]) => k.includes("_severity_"))),
+  },
+};
 const occurrencesOf = (p, rule, body) =>
   runa11yCoreOnHtml(page(body), {
     engineOptions: { packs: [p] },
