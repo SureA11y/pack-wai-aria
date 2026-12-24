@@ -6,7 +6,7 @@
 npm install @surea11y/core @surea11y/pack-wai-aria
 ```
 
-It needs `@surea11y/core` 1.15.0 or later.
+It needs `@surea11y/core` 1.21.0 or later.
 
 ```js
 const waiAria = require('@surea11y/pack-wai-aria');

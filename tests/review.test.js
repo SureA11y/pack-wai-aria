@@ -57,12 +57,13 @@ test('each question names its attribute, role and value', () => {
   );
   assert.match(deprecated.steps[0], /has aria-disabled with role alert/);
 
-  const implicit = howOf(
-    scan('<div role="heading">Title</div>'),
-    'aria-required-attr',
-    'ARIA_ATTR_REQUIRED_MISSING_IMPLICIT'
+  const badge = howOf(
+    scan('<x-badge aria-label="New"></x-badge>'),
+    'aria-prohibited-attr',
+    'role_internals'
   );
-  assert.match(implicit.steps[0], /role heading requires aria-level, .* the default, 2\./);
+  assert.match(badge.failWhen, /MUST NOT give it aria-label/);
+  assert.doesNotMatch(text(badge), /WCAG|\{\{/);
 
   const absent = howOf(
     scan('<div role="group" aria-labelledby="nope">Group</div>'),

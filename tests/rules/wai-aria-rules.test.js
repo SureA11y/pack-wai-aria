@@ -183,8 +183,55 @@ test("core's empty-heading and a heading with no level count under WAI-ARIA", ()
   const check = noLevel.checksResults.find(
     (c) => c.ruleId === "aria-required-attr",
   );
-  assert.equal(check.outcome, "cantTell");
-  assert.equal(requirement(noLevel, "required-states"), "cantTell");
+  assert.equal(check.outcome, "fail");
+  assert.equal(requirement(noLevel, "required-states"), "fail");
+});
+
+test("a combobox with no aria-expanded fails required-states, and one that has it does not", () => {
+  const combobox = (attrs) =>
+    profile(
+      `<input role="combobox" aria-label="Tag" aria-controls="lb" ${attrs}><ul role="listbox" id="lb" aria-label="Tags"><li role="option">Zebra</li></ul>`,
+    );
+  assert.equal(requirement(combobox(""), "required-states"), "fail");
+  assert.notEqual(
+    requirement(combobox('aria-expanded="true"'), "required-states"),
+    "fail",
+  );
+});
+
+test("a label WAI-ARIA prohibits fails, whether or not the element is a control", () => {
+  const codes = new Set();
+  for (const body of [
+    '<svg role="none" aria-label="Yellow circle"><circle r="4"/></svg>',
+    '<p aria-label="Intro"></p>',
+    '<div aria-label="Intro"></div>',
+    '<a aria-label="Open"></a>',
+    '<a href="/x"><span aria-label="Open the menu">Menu</span></a>',
+  ]) {
+    const result = profile(body);
+    assert.equal(requirement(result, "prohibited-attributes"), "fail", body);
+    const check = result.checksResults.find(
+      (c) => c.ruleId === "aria-prohibited-attr",
+    );
+    codes.add(check.occurrences[0].data.details.reasonCode);
+  }
+  for (const code of [
+    "ARIA_ATTR_PROHIBITED_CONTROL_UNKNOWN",
+    "ARIA_ATTR_PROHIBITED_ROLELESS_CONTROL_UNKNOWN",
+    "ARIA_ATTR_PROHIBITED_NO_HREF",
+    "ARIA_ATTR_PROHIBITED_IN_CONTROL",
+  ]) {
+    assert.ok(codes.has(code), code);
+  }
+});
+
+test("a label on a custom element whose role can't be read is asked about", () => {
+  const result = profile('<x-badge aria-label="New"></x-badge>');
+  assert.equal(requirement(result, "prohibited-attributes"), "cantTell");
+  const check = result.checksResults.find(
+    (c) => c.ruleId === "aria-prohibited-attr",
+  );
+  assert.equal(check.occurrences[0].data.details.reasonCode, "role_internals");
 });
 
 test("wai-aria-feed-articles: a native element with a role of its own is owned, a generic one looked through", () => {
