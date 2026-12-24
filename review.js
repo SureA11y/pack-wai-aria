@@ -173,18 +173,19 @@ const REVIEW = {
           'The relationship is stated only by an aria-owns that names {{id|an ancestor}}, which browsers ignore, so the element is not where its role needs it (WAI-ARIA 1.2 aria-owns).'
       }
     },
-    'aria-required-attr': {
-      ARIA_ATTR_REQUIRED_MISSING_IMPLICIT: {
+    'aria-prohibited-attr': {
+      role_internals: {
         steps: [
-          'Inspect the element the report names: role {{role|its role}} requires {{attr|a state}}, which it lacks, so browsers give it the default, {{implicit|the default value}}.',
-          'Use the element as a person would: open and close a combobox popup with Alt+Down Arrow and Escape, or find where a heading sits in the page outline.',
-          `${PANE} and check, at each step, whether {{attr|the state}} matches what the element shows.`
+          'Inspect the custom element the report names, once the page has finished loading, and note its label.',
+          `${PANE} and read which role the element has: generic, or none, means its script gave it no role.`
         ],
         passWhen:
-          'The default {{implicit|value}} is right at every step, or the page sets {{attr|the state}} itself and keeps it up to date.',
+          'The element has a role that supports naming from its author, and the label is its name.',
         failWhen:
-          'The element shows another value than the default {{implicit|value}} while {{attr|the state}} is not set, so role {{role|its role}} does not expose what WAI-ARIA 1.2 requires of it.'
-      },
+          'The element has no role, or one that cannot be named: WAI-ARIA 1.2 says authors MUST NOT give it aria-label or aria-labelledby.'
+      }
+    },
+    'aria-required-attr': {
       state_internals: {
         steps: [
           'Inspect the custom element the report names and note its role and the state it lacks (such as checked or value): its script may set it through ElementInternals, which the scan cannot read.',

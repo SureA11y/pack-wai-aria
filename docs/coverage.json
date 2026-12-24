@@ -795,13 +795,12 @@
     "module": "WAI-ARIA 1.2",
     "role": "combobox",
     "case": "no aria-expanded",
-    "status": "question",
+    "status": "fail",
     "failsUnder": [
-      "attribute-values"
-    ],
-    "asksUnder": [
+      "attribute-values",
       "required-states"
     ],
+    "asksUnder": [],
     "reportedBy": [
       "aria-required-attr",
       "wai-aria-combobox-popup"
@@ -812,11 +811,11 @@
     "module": "WAI-ARIA 1.2",
     "role": "heading",
     "case": "no aria-level",
-    "status": "question",
-    "failsUnder": [],
-    "asksUnder": [
+    "status": "fail",
+    "failsUnder": [
       "required-states"
     ],
+    "asksUnder": [],
     "reportedBy": [
       "aria-required-attr"
     ]

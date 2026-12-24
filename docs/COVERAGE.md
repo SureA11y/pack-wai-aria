@@ -16,13 +16,13 @@ WAI-ARIA 1.2's roles, states and properties are the Recommendation's own tables 
 | --- | --- | --- | --- | --- | --- | --- |
 | Roles that require an accessible name have one (`name-required`) | 36 | 34 | 2 | 0 | 0 | 0 |
 | Roles are concrete and current (`roles`) | 13 | 12 | 1 | 0 | 0 | 0 |
-| Required states and properties are present (`required-states`) | 13 | 10 | 2 | 0 | 0 | 1 |
+| Required states and properties are present (`required-states`) | 13 | 12 | 0 | 0 | 0 | 1 |
 | States and properties are supported by the role (`supported-attributes`) | 86 | 80 | 6 | 0 | 0 | 0 |
 | Prohibited states and properties are absent (`prohibited-attributes`) | 23 | 23 | 0 | 0 | 0 | 0 |
 | States and properties have valid values (`attribute-values`) | 66 | 56 | 10 | 0 | 0 | 0 |
 | Containers own the elements their role requires, each with one owner (`owned-elements`) | 29 | 29 | 0 | 0 | 0 | 0 |
 | Elements are in the context their role requires (`context-roles`) | 14 | 13 | 1 | 0 | 0 | 0 |
-| **All** | 280 | 257 | 22 | 0 | 0 | 1 |
+| **All** | 280 | 259 | 20 | 0 | 0 | 1 |
 
 DPUB-ARIA and Graphics-ARIA roles: 61 cases, 46 fail, 0 question, 0 wcag only, 15 missed, 0 not required.
 
@@ -100,8 +100,8 @@ DPUB-ARIA and Graphics-ARIA roles: 61 cases, 46 fail, 0 question, 0 wcag only, 1
 | --- | --- | --- | --- | --- |
 | `checkbox` | no aria-checked | fail | `aria-required-attr` |  |
 | `combobox` | no aria-controls | fail | `aria-required-attr` |  |
-| `combobox` | no aria-expanded | question | `aria-required-attr`, `wai-aria-combobox-popup` | fails attribute-values |
-| `heading` | no aria-level | question | `aria-required-attr` |  |
+| `combobox` | no aria-expanded | fail | `aria-required-attr`, `wai-aria-combobox-popup` |  |
+| `heading` | no aria-level | fail | `aria-required-attr` |  |
 | `meter` | no aria-valuenow | fail | `aria-required-attr` |  |
 | `menuitemcheckbox` | no aria-checked | fail | `aria-required-attr` |  |
 | `option` | no aria-selected | not required |  | 1.2 gives it a default (false): no failure. |

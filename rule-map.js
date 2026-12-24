@@ -153,7 +153,15 @@ const ROWS = {
     reasonCodes: {
       ARIA_ATTR_PROHIBITED: { outcome: 'fail' },
       ARIA_ATTR_PROHIBITED_ROLELESS: { outcome: 'fail' },
-      ARIA_ATTR_PROHIBITED_ROLELESS_NEEDS_REVIEW: { outcome: 'fail' }
+      ARIA_ATTR_PROHIBITED_ROLELESS_NEEDS_REVIEW: { outcome: 'fail' },
+      // WCAG asks whether the element is a control; WAI-ARIA prohibits the
+      // label whatever it is.
+      ARIA_ATTR_PROHIBITED_CONTROL_UNKNOWN: { outcome: 'fail' },
+      ARIA_ATTR_PROHIBITED_IN_CONTROL: { outcome: 'fail' },
+      ARIA_ATTR_PROHIBITED_NO_HREF: { outcome: 'fail' },
+      ARIA_ATTR_PROHIBITED_ROLELESS_CONTROL_UNKNOWN: { outcome: 'fail' },
+      // The element's script may give it a role that can be named.
+      role_internals: { outcome: 'cantTell' }
     }
   },
   'aria-prohibited-children': {
@@ -170,10 +178,9 @@ const ROWS = {
     reasonCodes: {
       ARIA_ATTR_REQUIRED_MISSING: { outcome: 'fail' },
       state_internals: { outcome: 'cantTell' },
-      // A required state left to its default (a heading's level, a
-      // combobox's expanded state): WAI-ARIA's role table gives none, so it is
-      // a question here, not nothing.
-      ARIA_ATTR_REQUIRED_MISSING_IMPLICIT: { outcome: 'cantTell' }
+      // A heading's level, a combobox's expanded state: authors MUST give
+      // them, and the value browsers use instead is a fallback (9.2).
+      ARIA_ATTR_REQUIRED_MISSING_IMPLICIT: { outcome: 'fail' }
     }
   },
   'aria-required-children': {

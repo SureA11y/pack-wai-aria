@@ -4,6 +4,20 @@ All notable changes to this package are documented here. This project adheres to
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-24
+
+Needs `@surea11y/core` 1.21 or a later 1.x (`^1.21.0`). Tested with 1.21.0.
+
+### Fixed
+
+- **Labels WAI-ARIA prohibits fail again with core 1.21.** Core 1.21 asks whether an element with a prohibited `aria-label` is a control, under new reason codes this pack didn't know, so an empty `<p aria-label="Intro">` or `<svg role="none" aria-label="Circle">` was only a question. WAI-ARIA 1.2 prohibits the label either way, so it fails `prohibited-attributes`, as it did with core 1.20.
+
+### Changed
+
+- **A heading with no `aria-level` and a combobox with no `aria-expanded` fail `required-states`.** They were questions, because browsers fall back to a value. WAI-ARIA 1.2 says authors MUST provide required states and properties, and lists those values only as fallbacks for missing ones (sections 5.2.2 and 9.2).
+- With core 1.21, a label on a plain element inside a link or button fails `prohibited-attributes` too, where the control's text lacks a word of it: `<a href="/menu"><span aria-label="Open the menu">Menu</span></a>`.
+- A label on a custom element whose role can't be read is still a question, now with steps in WAI-ARIA's words.
+
 ## [1.2.0] - 2026-12-12
 
 Needs `@surea11y/core` 1.20 or a later 1.x (`^1.20.0`), for its severity levels and `ARIA_PROHIBITED_CHILD_RADIOGROUP`. Tested with 1.20.0.
